@@ -1,24 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Phishing Detector</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Phishing Detector</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>Phishing Detection System</h1>
+  <!-- Dark Mode Toggle Switch -->
+<div class="dark-mode-toggle">
+  <span>Dark Mode</span>
+  <label class="switch">
+    <input type="checkbox" id="darkModeSwitch">
+    <span class="slider round"></span>
+  </label>
+</div>
 
-        <textarea id="textInput" placeholder="Enter message or email text"></textarea>
+<div class="container">
 
-        <button onclick="checkPhishing()">Check</button>
+  <h2>Phishing Detection System</h2>
 
-        <p id="result"></p>
-        <div id="loading" style="display:none;">⏳ Analyzing...</div>
+  <!-- INPUT AREA -->
+  <div class="input-area">
+    <textarea id="text" placeholder="Paste email, SMS or message here..."></textarea>
+  </div>
 
+  <!-- ACTION BUTTONS -->
+  <div class="button-row">
+    <button type="button" class="primary" id="analyzeBtn">Analyze Message</button>
+    <button type="button" class="primary clear" onclick="clearMessage()">Clear Message</button>
+  </div>
+
+  <!-- RISK METER -->
+  <div class="meter">
+    <div id="riskBar"></div>
+  </div>
+
+  <!-- RESULT -->
+  <p id="result">Risk: --%</p>
+
+  <hr>
+
+  <h3>Training Terminal</h3>
+
+  <div class="terminal">
+    <div class="training-buttons">
+      <button type="button" id="phishBtn">Mark as Phishing</button>
+      <button type="button" id="legitBtn">Mark as Legitimate</button>
+      <button type="button" id="retrainBtn">Retrain Model</button>
     </div>
 
-    <script src="script.js"></script>
+    <p id="admin"></p>
+    <ul id="factors" class="factors"></ul>
+  </div>
+
+  <h4>Message History (Last 10)</h4>
+  <div id="history">No messages yet</div>
+
+  <div id="urlPreview" style="margin-top: 5px; font-size: 14px;"></div>
+
+</div>
+
+
+<script src="script.js" defer></script>
 </body>
 </html>

@@ -1,33 +1,56 @@
 from flask import Flask, request, jsonify
-import joblib
-from flask_cors import CORS  # Needed to connect frontend to backend
+from flask_cors import CORS
+from trainer import load_dataset, auto_add_words, apply_feedback
+from risk_engine import analyze_text
 
 app = Flask(__name__)
-CORS(app)  # Enable cross-origin requests from frontend
+CORS(app)
 
-# Load the trained ML model and vectorizer
-model = joblib.load("phishing_model.pkl")
-vectorizer = joblib.load("vectorizer.pkl")
+# Load dataset globally
+dataset = load_dataset()
 
-@app.route("/")
-def home():
-    return "Phishing Detection API is running"
 
-@app.route("/predict", methods=["POST"])
-def predict():
-    data = request.get_json()  # Get JSON data from frontend
-    text = data.get("text")    # Extract the text to analyze
+@app.route("/analyze", methods=["POST"])
+def analyze():
+    data = request.json
+    text = data.get("text", "").strip()
 
     if not text:
-        return jsonify({"error": "No text provided"}), 400
+        return jsonify({"risk": 0, "label": "No text provided", "factors": []})
 
-    # Convert text to numerical features
-    text_vectorized = vectorizer.transform([text])
-    # Make prediction
-    prediction = model.predict(text_vectorized)[0]
+    # Add new words automatically to dataset
+    auto_add_words(text, dataset)
 
-    # Send prediction back to frontend
-    return jsonify({"prediction": prediction})
+    # Analyze message using risk_engine
+    risk_score, label, matched_words = analyze_text(text, dataset)
+
+    # Return matched words as "risk factors"
+    return jsonify({
+        "risk": int(risk_score),
+        "label": label,
+        "factors": matched_words  # this will show the exact words flagged
+    })
+
+
+@app.route("/feedback", methods=["POST"])
+def feedback():
+    data = request.json
+    text = data.get("text", "").strip()
+    label = data.get("label", "").strip().lower()
+
+    if not text or label not in ["phishing", "legitimate"]:
+        return jsonify({"message": "Invalid feedback"}), 400
+
+    apply_feedback(text, dataset, label)
+    return jsonify({"message": "Dataset updated successfully"})
+
+
+@app.route("/retrain", methods=["POST"])
+def retrain():
+    global dataset
+    dataset = load_dataset()
+    return jsonify({"message": "Model retrained using updated dataset"})
+
 
 if __name__ == "__main__":
     app.run(debug=True)

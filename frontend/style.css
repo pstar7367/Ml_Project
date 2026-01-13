@@ -1,55 +1,242 @@
+/* =========================
+   General Reset & Layout
+========================= */
+* {
+  box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 0;
 }
 
 .container {
-    width: 400px;
-    margin: 100px auto;
-    padding: 30px;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
-    text-align: center;
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
-h1 {
-    color: #333333;
+h2 {
+  text-align: center;
+  color: #2c3e50;
 }
 
-textarea {
-    width: 100%;
-    height: 100px;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    resize: none;
+/* =========================
+   Textarea Input
+========================= */
+textarea#text {
+  width: 100%;
+  height: 140px;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: none;
 }
 
+/* =========================
+   Buttons
+========================= */
 button {
-    width: 100%;
-    padding: 10px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 5px;
-    background: #007BFF;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
 }
 
-button:hover {
-    background: #0056b3;
+button.primary {
+  background: #007bff;
+  color: white;
 }
 
+button.primary:hover {
+  background: #0056b3;
+}
+
+button.primary.clear {
+  background-color: #3498db;
+}
+
+button.primary.clear:hover {
+  background-color: #2980b9;
+}
+
+/* =========================
+   Risk Meter
+========================= */
+.meter {
+  width: 100%;
+  height: 25px;
+  background: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+#riskBar {
+  height: 100%;
+  width: 0%;
+  background-color: #ccc; /* neutral default */
+  transition: width 0.6s ease, background-color 0.6s ease;
+}
+
+/* =========================
+   Result Text
+========================= */
 #result {
-    margin-top: 15px;
-    font-weight: bold;
-    font-size: 1.1em;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 16px;
 }
 
-#loading {
-    margin-top: 10px;
-    font-style: italic;
-    color: #555;
+hr {
+  margin: 30px 0;
+}
+
+/* =========================
+   Training Terminal
+========================= */
+.terminal {
+  background: #111;
+  color: #0f0;
+  padding: 15px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+.terminal .training-buttons button {
+  background: #333;
+  color: #0f0;
+  margin-right: 10px;
+}
+
+.terminal .training-buttons button:hover {
+  background: #555;
+}
+
+#admin {
+  margin-top: 10px;
+  color: #0f0;
+}
+
+.factors {
+  margin-top: 10px;
+  padding-left: 20px;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.factors li {
+  margin-bottom: 5px;
+}
+
+/* Dark Mode Toggle Switch */
+.dark-mode-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  gap: 10px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background: #121212;
+  color: #ddd;
+}
+
+body.dark-mode .container {
+  background: #1e1e1e;
+  color: #ddd;
+}
+
+body.dark-mode textarea#text {
+  background: #2c2c2c;
+  color: #ddd;
+  border: 1px solid #555;
+}
+
+body.dark-mode button.primary {
+  background: #2980b9;
+  color: #fff;
+}
+
+body.dark-mode button.primary.clear {
+  background-color: #3498db;
+  color: #fff;
+}
+
+body.dark-mode button:hover {
+  opacity: 0.85;
+}
+
+body.dark-mode .meter {
+  background: #333;
+}
+
+body.dark-mode #riskBar {
+  transition: width 0.6s ease, background-color 0.6s ease;
+}
+
+body.dark-mode #result {
+  color: #ddd;
+}
+
+body.dark-mode .terminal {
+  background: #111; /* already dark */
+  color: #0f0; /* keep green text for terminal */
+}
+
+body.dark-mode .dark-mode-toggle span {
+  color: #ddd;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 26px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px; width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2980b9;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
 }
